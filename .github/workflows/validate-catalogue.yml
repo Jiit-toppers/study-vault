@@ -3,13 +3,15 @@ on:
   pull_request:
     paths:
       - 'catalog/**'
-      - 'scripts/validate-catalogue.mjs'
+      - 'scripts/**'
+      - 'schema/**'
       - '.github/workflows/validate-catalogue.yml'
   push:
     branches: [main]
     paths:
       - 'catalog/**'
-      - 'scripts/validate-catalogue.mjs'
+      - 'scripts/**'
+      - 'schema/**'
       - '.github/workflows/validate-catalogue.yml'
 jobs:
   validate:
@@ -22,3 +24,4 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/validate-catalogue.mjs
+      - run: node --test scripts/catalogue-validation.test.mjs
