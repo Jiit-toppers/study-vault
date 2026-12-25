@@ -1,0 +1,24 @@
+name: Validate Study Vault catalogue
+on:
+  pull_request:
+    paths:
+      - 'catalog/**'
+      - 'scripts/validate-catalogue.mjs'
+      - '.github/workflows/validate-catalogue.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'catalog/**'
+      - 'scripts/validate-catalogue.mjs'
+      - '.github/workflows/validate-catalogue.yml'
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/validate-catalogue.mjs

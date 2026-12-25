@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JIIT Toppers Study Vault Catalogue",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "updatedAt",
+    "resources"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "updatedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "resources": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "semester",
+          "subject",
+          "category",
+          "driveUrl",
+          "uploaderName"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "semester": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "category": {
+            "enum": [
+              "NOTE",
+              "PYQ",
+              "ASSIGNMENT",
+              "LAB",
+              "TUTORIAL",
+              "BOOK",
+              "CHEAT_SHEET",
+              "OTHER"
+            ]
+          },
+          "driveUrl": {
+            "type": "string",
+            "maxLength": 2048,
+            "pattern": "^https://(drive|docs)\\.google\\.com/"
+          },
+          "uploaderName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "approvedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  }
+}
