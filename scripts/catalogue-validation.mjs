@@ -29,19 +29,9 @@ export function validateCatalogue(data) {
     str(r.driveUrl, at + '.driveUrl', 2048);
     const url = new URL(r.driveUrl);
     if (url.protocol !== 'https:' || !['drive.google.com','docs.google.com'].includes(url.hostname) || url.username || url.password || (url.port && url.port !== '443')) fail(at + '.driveUrl: invalid Google Drive URL');
-    const id = '[A-Za-z0-9_-]{10,}';
-    const filePath = new RegExp('^/file/d/' + id + '(?:/view|/preview)?/?
-    if ('approvedAt' in r && r.approvedAt !== null && (typeof r.approvedAt !== 'string' || !Number.isFinite(Date.parse(r.approvedAt)))) fail(at + '.approvedAt: invalid timestamp');
-  });
-);
-    const docsPath = new RegExp('^/(document|spreadsheets|presentation)/d/' + id + '(?:/edit|/view|/preview)?/?
-    if ('approvedAt' in r && r.approvedAt !== null && (typeof r.approvedAt !== 'string' || !Number.isFinite(Date.parse(r.approvedAt)))) fail(at + '.approvedAt: invalid timestamp');
-  });
-);
-    const openLink = url.pathname === '/open' && new RegExp('^' + id + '
-    if ('approvedAt' in r && r.approvedAt !== null && (typeof r.approvedAt !== 'string' || !Number.isFinite(Date.parse(r.approvedAt)))) fail(at + '.approvedAt: invalid timestamp');
-  });
-).test(url.searchParams.get('id') ?? '');
+    const filePath = /^\/file\/d\/[A-Za-z0-9_-]{10,}(?:\/view|\/preview)?\/?$/;
+    const docsPath = /^\/(document|spreadsheets|presentation)\/d\/[A-Za-z0-9_-]{10,}(?:\/edit|\/view|\/preview)?\/?$/;
+    const openLink = url.pathname === '/open' && /^[A-Za-z0-9_-]{10,}$/.test(url.searchParams.get('id') ?? '');
     if (!(url.hostname === 'drive.google.com' ? filePath.test(url.pathname) || openLink : docsPath.test(url.pathname))) fail(at + '.driveUrl: expected a direct file link');
     if ('approvedAt' in r && r.approvedAt !== null && (typeof r.approvedAt !== 'string' || !Number.isFinite(Date.parse(r.approvedAt)))) fail(at + '.approvedAt: invalid timestamp');
   });
