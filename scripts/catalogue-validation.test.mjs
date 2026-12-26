@@ -24,6 +24,8 @@ test('admin CLI adds a resource and rejects duplicates without modifying the cat
   try {
     await fs.mkdir(path.join(root, 'scripts'));
     await fs.mkdir(path.join(root, 'catalog'));
+    await fs.mkdir(path.join(root, 'schema'));
+    await fs.copyFile(new URL('../schema/resource.schema.json', import.meta.url), path.join(root, 'schema', 'resource.schema.json'));
     for (const name of ['add-resource.mjs', 'catalogue-validation.mjs']) {
       await fs.copyFile(new URL(name, import.meta.url), path.join(root, 'scripts', name));
     }
@@ -45,4 +47,10 @@ test('admin CLI adds a resource and rejects duplicates without modifying the cat
   } finally {
     await fs.rm(root, { recursive: true, force: true });
   }
+});
+
+test('rejects non-ISO timestamps', () => {
+  assert.throws(() => validateCatalogue({...catalogue(), updatedAt:'2026'}));
+  assert.throws(() => validateCatalogue(catalogue({...resource, approvedAt:'tomorrow'})));
+  assert.doesNotThrow(() => validateCatalogue({...catalogue(resource), updatedAt:'2026-12-26T12:00:00Z'}));
 });
